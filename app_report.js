@@ -2,6 +2,7 @@
 
 const express = require("express");
 const app = express();
+
 app.set("view engine", "ejs");
 
 let riders = [
@@ -19,7 +20,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/rider", (req, res) => {
-  res.send(riders[0].name);
+  res.render("rider", { data: riders });
 });
 
 app.listen(8080, () => {
