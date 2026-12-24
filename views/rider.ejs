@@ -5,7 +5,20 @@
   <title>平成仮面ライダー一覧</title>
 </head>
 <body>
-  <h1>平成仮面ライダー一覧</h1>
-  <p><%= data[0].name %></p>
+  <h2>平成仮面ライダー一覧</h2>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>名前</th>
+    </tr>
+
+    <% for (let row of data) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><%= row.name %></td>
+      </tr>
+    <% } %>
+  </table>
 </body>
 </html>
