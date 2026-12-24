@@ -28,14 +28,25 @@ let riders = [
   { id: 20, name: "仮面ライダージオウ", motif: "", theme: "", finalForm: "" }
 ];
 
+// トップページ
 app.get("/", (req, res) => {
   res.send("平成仮面ライダー説明システム");
 });
 
+// 一覧表示
 app.get("/rider", (req, res) => {
   res.render("rider", { data: riders });
 });
 
+// 詳細表示
+app.get("/rider/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = riders[number];
+
+  res.render("rider_detail", { data: detail });
+});
+
+// サーバの起動
 app.listen(8080, () => {
   console.log("http://localhost:8080 で起動しました");
 });
