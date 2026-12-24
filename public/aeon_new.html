@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>店舗の新規登録</title>
+</head>
+<body>
+  <h2>店舗の新規登録</h2>
+
+  <form action="/aeon" method="POST">
+    <label for="name">店舗名：</label>
+    <input type="text" name="name" id="name" required>
+    <br>
+
+    <label for="floor">階数：</label>
+    <input type="number" name="floor" id="floor" min="1" step="1" required>
+    <br>
+
+    <label for="genre">ジャンル：</label>
+    <input type="text" name="genre" id="genre">
+    <br>
+
+    <label for="description">説明：</label>
+    <input type="text" name="description" id="description">
+    <br>
+
+    <input type="submit" value="登録">
+  </form>
+
+  <a href="/aeon">一覧に戻る</a>
+</body>
+</html>

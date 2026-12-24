@@ -46,6 +46,8 @@ let shops = [
   }
 ];
 
+let nextShopId = shops.length + 1;
+
 // トップページ
 app.get("/", (req, res) => {
   res.send("平成仮面ライダー説明システム");
@@ -122,12 +124,38 @@ app.get("/aeon", (req, res) => {
   res.render("aeon", { data: shops });
 });
 
+// 店舗の新規登録画面
+app.get("/aeon/create", (req, res) => {
+  res.redirect("/public/aeon_new.html");
+});
+
 // 店舗の詳細表示
 app.get("/aeon/:number", (req, res) => {
   const number = req.params.number;
   const detail = shops[number];
 
   res.render("aeon_detail", { id: number, data: detail });
+});
+
+// 店舗の新規登録処理
+app.post("/aeon", (req, res) => {
+  const id = nextShopId;
+  const name = req.body.name;
+  const floor = Number(req.body.floor);
+  const genre = req.body.genre;
+  const description = req.body.description;
+
+  shops.push({
+    id: id,
+    name: name,
+    floor: floor,
+    genre: genre,
+    description: description
+  });
+
+  nextShopId += 1;
+
+  res.redirect("/aeon");
 });
 
 // サーバの起動
