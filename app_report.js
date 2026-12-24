@@ -9,6 +9,7 @@ app.set("view engine", "ejs");
 app.use("/public", express.static(path.join(__dirname + "/public")));
 app.use(express.urlencoded({ extended: true }));
 
+// 仮面ライダーのデータ
 let riders = [
   { id: 1, name: "仮面ライダークウガ", motif: "", theme: "", finalForm: "" },
   { id: 2, name: "仮面ライダーアギト", motif: "", theme: "", finalForm: "" },
@@ -32,25 +33,35 @@ let riders = [
   { id: 20, name: "仮面ライダージオウ", motif: "", theme: "", finalForm: "" }
 ];
 
-// 次に登録するライダーのID
 let nextRiderId = riders.length + 1;
+
+// 店舗のデータ（動作確認用の仮データ）
+let shops = [
+  {
+    id: 1,
+    name: "確認用店舗",
+    floor: 1,
+    genre: "確認用",
+    description: "動作確認用の仮データ"
+  }
+];
 
 // トップページ
 app.get("/", (req, res) => {
   res.send("平成仮面ライダー説明システム");
 });
 
-// 一覧表示
+// 仮面ライダーの一覧表示
 app.get("/rider", (req, res) => {
   res.render("rider", { data: riders });
 });
 
-// 新規登録画面
+// 仮面ライダーの新規登録画面
 app.get("/rider/create", (req, res) => {
   res.redirect("/public/rider_new.html");
 });
 
-// 編集画面
+// 仮面ライダーの編集画面
 app.get("/rider/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = riders[number];
@@ -58,7 +69,7 @@ app.get("/rider/edit/:number", (req, res) => {
   res.render("rider_edit", { id: number, data: detail });
 });
 
-// 詳細表示
+// 仮面ライダーの詳細表示
 app.get("/rider/:number", (req, res) => {
   const number = req.params.number;
   const detail = riders[number];
@@ -66,7 +77,7 @@ app.get("/rider/:number", (req, res) => {
   res.render("rider_detail", { id: number, data: detail });
 });
 
-// 新規登録処理
+// 仮面ライダーの新規登録処理
 app.post("/rider", (req, res) => {
   const id = nextRiderId;
   const name = req.body.name;
@@ -87,7 +98,7 @@ app.post("/rider", (req, res) => {
   res.redirect("/rider");
 });
 
-// 更新処理
+// 仮面ライダーの更新処理
 app.post("/rider/update/:number", (req, res) => {
   const number = req.params.number;
 
@@ -99,11 +110,24 @@ app.post("/rider/update/:number", (req, res) => {
   res.redirect("/rider");
 });
 
-// 削除処理
+// 仮面ライダーの削除処理
 app.post("/rider/delete/:number", (req, res) => {
   riders.splice(req.params.number, 1);
 
   res.redirect("/rider");
+});
+
+// 店舗の一覧表示
+app.get("/aeon", (req, res) => {
+  res.render("aeon", { data: shops });
+});
+
+// 店舗の詳細表示
+app.get("/aeon/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = shops[number];
+
+  res.render("aeon_detail", { id: number, data: detail });
 });
 
 // サーバの起動

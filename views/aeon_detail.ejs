@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+
+  <table>
+    <tr>
+      <th>項目</th>
+      <th>内容</th>
+    </tr>
+    <tr>
+      <td>ID</td>
+      <td><%= data.id %></td>
+    </tr>
+    <tr>
+      <td>店舗名</td>
+      <td><%= data.name %></td>
+    </tr>
+    <tr>
+      <td>階数</td>
+      <td><%= data.floor %>階</td>
+    </tr>
+    <tr>
+      <td>ジャンル</td>
+      <td><%= data.genre %></td>
+    </tr>
+    <tr>
+      <td>説明</td>
+      <td><%= data.description %></td>
+    </tr>
+  </table>
+
+  <a href="/aeon">一覧に戻る</a>
+</body>
+</html>
