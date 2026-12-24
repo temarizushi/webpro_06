@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+
+  <form action="/rider/update/<%= id %>" method="POST">
+    <table>
+      <tr>
+        <th>項目</th>
+        <th>内容</th>
+      </tr>
+      <tr>
+        <td>名前</td>
+        <td>
+          <input type="text" name="name" value="<%= data.name %>" required>
+        </td>
+      </tr>
+      <tr>
+        <td>モチーフ</td>
+        <td>
+          <input type="text" name="motif" value="<%= data.motif %>">
+        </td>
+      </tr>
+      <tr>
+        <td>テーマ</td>
+        <td>
+          <input type="text" name="theme" value="<%= data.theme %>">
+        </td>
+      </tr>
+      <tr>
+        <td>最終形態</td>
+        <td>
+          <input type="text" name="finalForm" value="<%= data.finalForm %>">
+        </td>
+      </tr>
+    </table>
+
+    <input type="submit" value="更新">
+  </form>
+
+  <a href="/rider">一覧に戻る</a>
+</body>
+</html>

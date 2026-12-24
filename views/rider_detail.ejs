@@ -8,14 +8,33 @@
   <h2><%= data.name %>の詳細</h2>
 
   <table>
-    <tr><th>項目</th><th>内容</th></tr>
-    <tr><td>ID</td><td><%= data.id %></td></tr>
-    <tr><td>名前</td><td><%= data.name %></td></tr>
-    <tr><td>モチーフ</td><td><%= data.motif %></td></tr>
-    <tr><td>テーマ</td><td><%= data.theme %></td></tr>
-    <tr><td>最終形態</td><td><%= data.finalForm %></td></tr>
+    <tr>
+      <th>項目</th>
+      <th>内容</th>
+    </tr>
+    <tr>
+      <td>ID</td>
+      <td><%= data.id %></td>
+    </tr>
+    <tr>
+      <td>名前</td>
+      <td><%= data.name %></td>
+    </tr>
+    <tr>
+      <td>モチーフ</td>
+      <td><%= data.motif %></td>
+    </tr>
+    <tr>
+      <td>テーマ</td>
+      <td><%= data.theme %></td>
+    </tr>
+    <tr>
+      <td>最終形態</td>
+      <td><%= data.finalForm %></td>
+    </tr>
   </table>
 
+  <a href="/rider/edit/<%= id %>">編集</a>
   <a href="/rider">一覧に戻る</a>
 </body>
 </html>

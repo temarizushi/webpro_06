@@ -47,12 +47,20 @@ app.get("/rider/create", (req, res) => {
   res.redirect("/public/rider_new.html");
 });
 
+// 編集画面
+app.get("/rider/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = riders[number];
+
+  res.render("rider_edit", { id: number, data: detail });
+});
+
 // 詳細表示
 app.get("/rider/:number", (req, res) => {
   const number = req.params.number;
   const detail = riders[number];
 
-  res.render("rider_detail", { data: detail });
+  res.render("rider_detail", { id: number, data: detail });
 });
 
 // 新規登録処理
@@ -70,6 +78,18 @@ app.post("/rider", (req, res) => {
     theme: theme,
     finalForm: finalForm
   });
+
+  res.redirect("/rider");
+});
+
+// 更新処理
+app.post("/rider/update/:number", (req, res) => {
+  const number = req.params.number;
+
+  riders[number].name = req.body.name;
+  riders[number].motif = req.body.motif;
+  riders[number].theme = req.body.theme;
+  riders[number].finalForm = req.body.finalForm;
 
   res.redirect("/rider");
 });
