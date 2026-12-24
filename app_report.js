@@ -1,9 +1,13 @@
 "use strict";
 
 const express = require("express");
+const path = require("path");
 const app = express();
 
 app.set("view engine", "ejs");
+
+app.use("/public", express.static(path.join(__dirname + "/public")));
+app.use(express.urlencoded({ extended: true }));
 
 let riders = [
   { id: 1, name: "仮面ライダークウガ", motif: "", theme: "", finalForm: "" },
@@ -38,12 +42,36 @@ app.get("/rider", (req, res) => {
   res.render("rider", { data: riders });
 });
 
+// 新規登録画面
+app.get("/rider/create", (req, res) => {
+  res.redirect("/public/rider_new.html");
+});
+
 // 詳細表示
 app.get("/rider/:number", (req, res) => {
   const number = req.params.number;
   const detail = riders[number];
 
   res.render("rider_detail", { data: detail });
+});
+
+// 新規登録処理
+app.post("/rider", (req, res) => {
+  const id = riders.length + 1;
+  const name = req.body.name;
+  const motif = req.body.motif;
+  const theme = req.body.theme;
+  const finalForm = req.body.finalForm;
+
+  riders.push({
+    id: id,
+    name: name,
+    motif: motif,
+    theme: theme,
+    finalForm: finalForm
+  });
+
+  res.redirect("/rider");
 });
 
 // サーバの起動

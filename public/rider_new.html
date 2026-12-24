@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ライダーの新規登録</title>
+</head>
+<body>
+  <h2>ライダーの新規登録</h2>
+
+  <form action="/rider" method="POST">
+    <label for="name">名前：</label>
+    <input type="text" name="name" id="name" required>
+    <br>
+
+    <label for="motif">モチーフ：</label>
+    <input type="text" name="motif" id="motif">
+    <br>
+
+    <label for="theme">テーマ：</label>
+    <input type="text" name="theme" id="theme">
+    <br>
+
+    <label for="finalForm">最終形態：</label>
+    <input type="text" name="finalForm" id="finalForm">
+    <br>
+
+    <input type="submit" value="登録">
+  </form>
+
+  <a href="/rider">一覧に戻る</a>
+</body>
+</html>

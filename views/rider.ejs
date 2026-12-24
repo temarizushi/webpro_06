@@ -7,22 +7,24 @@
 <body>
   <h2>平成仮面ライダー一覧</h2>
 
- <table>
-  <tr>
-    <th>ID</th>
-    <th>名前</th>
-  </tr>
-
-  <% let number = 0 %>
-  <% for (let row of data) { %>
+  <table>
     <tr>
-      <td><%= row.id %></td>
-      <td>
-        <a href="/rider/<%= number %>"><%= row.name %></a>
-      </td>
+      <th>ID</th>
+      <th>名前</th>
     </tr>
-    <% number += 1 %>
-  <% } %>
-</table>
+
+    <% let number = 0 %>
+    <% for (let row of data) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td>
+          <a href="/rider/<%= number %>"><%= row.name %></a>
+        </td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+
+  <a href="/rider/create">追加</a>
 </body>
 </html>
