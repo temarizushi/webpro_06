@@ -32,6 +32,9 @@ let riders = [
   { id: 20, name: "仮面ライダージオウ", motif: "", theme: "", finalForm: "" }
 ];
 
+// 次に登録するライダーのID
+let nextRiderId = riders.length + 1;
+
 // トップページ
 app.get("/", (req, res) => {
   res.send("平成仮面ライダー説明システム");
@@ -65,7 +68,7 @@ app.get("/rider/:number", (req, res) => {
 
 // 新規登録処理
 app.post("/rider", (req, res) => {
-  const id = riders.length + 1;
+  const id = nextRiderId;
   const name = req.body.name;
   const motif = req.body.motif;
   const theme = req.body.theme;
@@ -79,6 +82,8 @@ app.post("/rider", (req, res) => {
     finalForm: finalForm
   });
 
+  nextRiderId += 1;
+
   res.redirect("/rider");
 });
 
@@ -90,6 +95,13 @@ app.post("/rider/update/:number", (req, res) => {
   riders[number].motif = req.body.motif;
   riders[number].theme = req.body.theme;
   riders[number].finalForm = req.body.finalForm;
+
+  res.redirect("/rider");
+});
+
+// 削除処理
+app.post("/rider/delete/:number", (req, res) => {
+  riders.splice(req.params.number, 1);
 
   res.redirect("/rider");
 });
