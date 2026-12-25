@@ -178,6 +178,13 @@ app.post("/aeon/update/:number", (req, res) => {
   res.redirect("/aeon");
 });
 
+// 店舗の削除処理
+app.post("/aeon/delete/:number", (req, res) => {
+  shops.splice(req.params.number, 1);
+
+  res.redirect("/aeon");
+});
+
 // サーバの起動
 app.listen(8080, () => {
   console.log("http://localhost:8080 で起動しました");

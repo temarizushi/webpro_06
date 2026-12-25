@@ -35,6 +35,11 @@
   </table>
 
   <a href="/aeon/edit/<%= id %>">編集</a>
+
+  <form action="/aeon/delete/<%= id %>" method="POST">
+    <input type="submit" value="削除">
+  </form>
+
   <a href="/aeon">一覧に戻る</a>
 </body>
 </html>
