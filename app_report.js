@@ -215,6 +215,14 @@ app.get("/apex/create", (req, res) => {
   res.redirect("/public/apex_new.html");
 });
 
+// APEXキャラクターの編集画面
+app.get("/apex/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = legends[number];
+
+  res.render("apex_edit", { id: number, data: detail });
+});
+
 // APEXキャラクターの詳細表示
 app.get("/apex/:number", (req, res) => {
   const number = req.params.number;
@@ -240,6 +248,18 @@ app.post("/apex", (req, res) => {
   });
 
   nextLegendId += 1;
+
+  res.redirect("/apex");
+});
+
+// APEXキャラクターの更新処理
+app.post("/apex/update/:number", (req, res) => {
+  const number = req.params.number;
+
+  legends[number].name = req.body.name;
+  legends[number].realName = req.body.realName;
+  legends[number].birthplace = req.body.birthplace;
+  legends[number].ability = req.body.ability;
 
   res.redirect("/apex");
 });

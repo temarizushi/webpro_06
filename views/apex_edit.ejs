@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+
+  <form action="/apex/update/<%= id %>" method="POST">
+    <table>
+      <tr>
+        <th>項目</th>
+        <th>内容</th>
+      </tr>
+      <tr>
+        <td>キャラクター名</td>
+        <td>
+          <input type="text" name="name" value="<%= data.name %>" required>
+        </td>
+      </tr>
+      <tr>
+        <td>本名</td>
+        <td>
+          <input type="text" name="realName" value="<%= data.realName %>">
+        </td>
+      </tr>
+      <tr>
+        <td>出身地</td>
+        <td>
+          <input type="text" name="birthplace" value="<%= data.birthplace %>">
+        </td>
+      </tr>
+      <tr>
+        <td>能力</td>
+        <td>
+          <input type="text" name="ability" value="<%= data.ability %>">
+        </td>
+      </tr>
+    </table>
+
+    <input type="submit" value="更新">
+  </form>
+
+  <a href="/apex">一覧に戻る</a>
+</body>
+</html>
