@@ -9,33 +9,155 @@ app.set("view engine", "ejs");
 app.use("/public", express.static(path.join(__dirname + "/public")));
 app.use(express.urlencoded({ extended: true }));
 
-// 仮面ライダーのデータ
+// 平成仮面ライダーのデータ
+// テーマは作品の内容を紹介するための要約。
+// finalFormにはテレビシリーズの代表的な最終強化フォームを掲載。
 let riders = [
-  { id: 1, name: "仮面ライダークウガ", motif: "", theme: "", finalForm: "" },
-  { id: 2, name: "仮面ライダーアギト", motif: "", theme: "", finalForm: "" },
-  { id: 3, name: "仮面ライダー龍騎", motif: "", theme: "", finalForm: "" },
-  { id: 4, name: "仮面ライダーファイズ", motif: "", theme: "", finalForm: "" },
-  { id: 5, name: "仮面ライダーブレイド", motif: "", theme: "", finalForm: "" },
-  { id: 6, name: "仮面ライダー響鬼", motif: "", theme: "", finalForm: "" },
-  { id: 7, name: "仮面ライダーカブト", motif: "", theme: "", finalForm: "" },
-  { id: 8, name: "仮面ライダー電王", motif: "", theme: "", finalForm: "" },
-  { id: 9, name: "仮面ライダーキバ", motif: "", theme: "", finalForm: "" },
-  { id: 10, name: "仮面ライダーディケイド", motif: "", theme: "", finalForm: "" },
-  { id: 11, name: "仮面ライダーダブル", motif: "", theme: "", finalForm: "" },
-  { id: 12, name: "仮面ライダーオーズ", motif: "", theme: "", finalForm: "" },
-  { id: 13, name: "仮面ライダーフォーゼ", motif: "", theme: "", finalForm: "" },
-  { id: 14, name: "仮面ライダーウィザード", motif: "", theme: "",finalForm: "" },
-  { id: 15, name: "仮面ライダー鎧武", motif: "", theme: "", finalForm: "" },
-  { id: 16, name: "仮面ライダードライブ", motif: "", theme: "", finalForm: "" },
-  { id: 17, name: "仮面ライダーゴースト", motif: "", theme: "", finalForm: "" },
-  { id: 18, name: "仮面ライダーエグゼイド", motif: "", theme: "", finalForm: "" },
-  { id: 19, name: "仮面ライダービルド", motif: "", theme: "", finalForm: "" },
-  { id: 20, name: "仮面ライダージオウ", motif: "", theme: "", finalForm: "" }
+  {
+    id: 1,
+    name: "仮面ライダークウガ",
+    motif: "クワガタ",
+    theme: "人々の笑顔を守るための戦い",
+    finalForm: "アルティメットフォーム"
+  },
+  {
+    id: 2,
+    name: "仮面ライダーアギト",
+    motif: "ドラゴン",
+    theme: "人間の進化と自分の居場所",
+    finalForm: "シャイニングフォーム"
+  },
+  {
+    id: 3,
+    name: "仮面ライダー龍騎",
+    motif: "龍・カード",
+    theme: "願いと正義をめぐるライダー同士の戦い",
+    finalForm: "龍騎サバイブ"
+  },
+  {
+    id: 4,
+    name: "仮面ライダーファイズ",
+    motif: "ギリシャ文字のΦ・携帯電話",
+    theme: "人間とオルフェノクの共存",
+    finalForm: "ブラスターフォーム"
+  },
+  {
+    id: 5,
+    name: "仮面ライダーブレイド",
+    motif: "カブトムシ・トランプ",
+    theme: "運命に立ち向かう意志と仲間との絆",
+    finalForm: "キングフォーム"
+  },
+  {
+    id: 6,
+    name: "仮面ライダー響鬼",
+    motif: "鬼・楽器",
+    theme: "鍛錬と師弟の成長",
+    finalForm: "装甲響鬼（アームドヒビキ）"
+  },
+  {
+    id: 7,
+    name: "仮面ライダーカブト",
+    motif: "カブトムシ",
+    theme: "人間と人間に擬態するワームとの戦い",
+    finalForm: "ハイパーフォーム"
+  },
+  {
+    id: 8,
+    name: "仮面ライダー電王",
+    motif: "電車・昔話",
+    theme: "時間と記憶、仲間との絆",
+    finalForm: "ライナーフォーム"
+  },
+  {
+    id: 9,
+    name: "仮面ライダーキバ",
+    motif: "吸血鬼・コウモリ",
+    theme: "親子二代の運命と種族を超えた愛",
+    finalForm: "エンペラーフォーム"
+  },
+  {
+    id: 10,
+    name: "仮面ライダーディケイド",
+    motif: "カード・バーコード",
+    theme: "さまざまな世界を巡る旅と自分の居場所",
+    finalForm: "コンプリートフォーム"
+  },
+  {
+    id: 11,
+    name: "仮面ライダーダブル",
+    motif: "左右で異なる姿・ガイアメモリ",
+    theme: "風都を守る探偵と相棒の絆",
+    finalForm: "サイクロンジョーカーエクストリーム"
+  },
+  {
+    id: 12,
+    name: "仮面ライダーオーズ",
+    motif: "動物・メダル",
+    theme: "欲望と人を助けるための力",
+    finalForm: "プトティラ コンボ"
+  },
+  {
+    id: 13,
+    name: "仮面ライダーフォーゼ",
+    motif: "宇宙・ロケット",
+    theme: "学園生活と友情",
+    finalForm: "コズミックステイツ"
+  },
+  {
+    id: 14,
+    name: "仮面ライダーウィザード",
+    motif: "魔法・指輪",
+    theme: "絶望を乗り越える希望",
+    finalForm: "インフィニティースタイル"
+  },
+  {
+    id: 15,
+    name: "仮面ライダー鎧武",
+    motif: "果物・鎧武者",
+    theme: "変化する世界に向き合う若者たちの選択",
+    finalForm: "極アームズ"
+  },
+  {
+    id: 16,
+    name: "仮面ライダードライブ",
+    motif: "自動車",
+    theme: "刑事としての正義と仲間への信頼",
+    finalForm: "タイプトライドロン"
+  },
+  {
+    id: 17,
+    name: "仮面ライダーゴースト",
+    motif: "幽霊・偉人",
+    theme: "命の大切さと人とのつながり",
+    finalForm: "ムゲン魂"
+  },
+  {
+    id: 18,
+    name: "仮面ライダーエグゼイド",
+    motif: "ゲーム・医療",
+    theme: "医療とゲームを通じて命を救う",
+    finalForm: "ムテキゲーマー"
+  },
+  {
+    id: 19,
+    name: "仮面ライダービルド",
+    motif: "科学実験・動物と機械",
+    theme: "科学の責任と平和への願い",
+    finalForm: "ジーニアスフォーム"
+  },
+  {
+    id: 20,
+    name: "仮面ライダージオウ",
+    motif: "時計",
+    theme: "未来の選択とライダーの歴史",
+    finalForm: "グランドジオウ"
+  }
 ];
 
 let nextRiderId = riders.length + 1;
 
-// 店舗のデータ（動作確認用の仮データ）
+// 店舗のデータ
 let shops = [
   {
     id: 1,
@@ -48,7 +170,7 @@ let shops = [
 
 let nextShopId = shops.length + 1;
 
-// APEXキャラクターのデータ
+// APEXのキャラクターデータ
 let legends = [
   {
     id: 1,
@@ -73,17 +195,17 @@ app.get("/", (req, res) => {
   res.render("report_index");
 });
 
-// 仮面ライダーの一覧表示
+// 平成仮面ライダーの一覧
 app.get("/rider", (req, res) => {
   res.render("rider", { data: riders });
 });
 
-// 仮面ライダーの新規登録画面
+// 平成仮面ライダーの追加画面
 app.get("/rider/create", (req, res) => {
   res.redirect("/public/rider_new.html");
 });
 
-// 仮面ライダーの編集画面
+// 平成仮面ライダーの編集画面
 app.get("/rider/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = riders[number];
@@ -91,7 +213,7 @@ app.get("/rider/edit/:number", (req, res) => {
   res.render("rider_edit", { id: number, data: detail });
 });
 
-// 仮面ライダーの詳細表示
+// 平成仮面ライダーの詳細
 app.get("/rider/:number", (req, res) => {
   const number = req.params.number;
   const detail = riders[number];
@@ -99,7 +221,7 @@ app.get("/rider/:number", (req, res) => {
   res.render("rider_detail", { id: number, data: detail });
 });
 
-// 仮面ライダーの新規登録処理
+// 平成仮面ライダーの追加処理
 app.post("/rider", (req, res) => {
   const id = nextRiderId;
   const name = req.body.name;
@@ -120,7 +242,7 @@ app.post("/rider", (req, res) => {
   res.redirect("/rider");
 });
 
-// 仮面ライダーの更新処理
+// 平成仮面ライダーの更新処理
 app.post("/rider/update/:number", (req, res) => {
   const number = req.params.number;
 
@@ -132,19 +254,19 @@ app.post("/rider/update/:number", (req, res) => {
   res.redirect("/rider");
 });
 
-// 仮面ライダーの削除処理
+// 平成仮面ライダーの削除処理
 app.post("/rider/delete/:number", (req, res) => {
   riders.splice(req.params.number, 1);
 
   res.redirect("/rider");
 });
 
-// 店舗の一覧表示
+// 店舗の一覧
 app.get("/aeon", (req, res) => {
   res.render("aeon", { data: shops });
 });
 
-// 店舗の新規登録画面
+// 店舗の追加画面
 app.get("/aeon/create", (req, res) => {
   res.redirect("/public/aeon_new.html");
 });
@@ -157,7 +279,7 @@ app.get("/aeon/edit/:number", (req, res) => {
   res.render("aeon_edit", { id: number, data: detail });
 });
 
-// 店舗の詳細表示
+// 店舗の詳細
 app.get("/aeon/:number", (req, res) => {
   const number = req.params.number;
   const detail = shops[number];
@@ -165,7 +287,7 @@ app.get("/aeon/:number", (req, res) => {
   res.render("aeon_detail", { id: number, data: detail });
 });
 
-// 店舗の新規登録処理
+// 店舗の追加処理
 app.post("/aeon", (req, res) => {
   const id = nextShopId;
   const name = req.body.name;
@@ -205,17 +327,17 @@ app.post("/aeon/delete/:number", (req, res) => {
   res.redirect("/aeon");
 });
 
-// APEXキャラクターの一覧表示
+// APEXのキャラクター一覧
 app.get("/apex", (req, res) => {
   res.render("apex", { data: legends });
 });
 
-// APEXキャラクターの新規登録画面
+// APEXのキャラクター追加画面
 app.get("/apex/create", (req, res) => {
   res.redirect("/public/apex_new.html");
 });
 
-// APEXキャラクターの編集画面
+// APEXのキャラクター編集画面
 app.get("/apex/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = legends[number];
@@ -223,7 +345,7 @@ app.get("/apex/edit/:number", (req, res) => {
   res.render("apex_edit", { id: number, data: detail });
 });
 
-// APEXキャラクターの詳細表示
+// APEXのキャラクター詳細
 app.get("/apex/:number", (req, res) => {
   const number = req.params.number;
   const detail = legends[number];
@@ -231,7 +353,7 @@ app.get("/apex/:number", (req, res) => {
   res.render("apex_detail", { id: number, data: detail });
 });
 
-// APEXキャラクターの新規登録処理
+// APEXのキャラクター追加処理
 app.post("/apex", (req, res) => {
   const id = nextLegendId;
   const name = req.body.name;
@@ -252,7 +374,7 @@ app.post("/apex", (req, res) => {
   res.redirect("/apex");
 });
 
-// APEXキャラクターの更新処理
+// APEXのキャラクター更新処理
 app.post("/apex/update/:number", (req, res) => {
   const number = req.params.number;
 
@@ -264,14 +386,14 @@ app.post("/apex/update/:number", (req, res) => {
   res.redirect("/apex");
 });
 
-// APEXキャラクターの削除処理
+// APEXのキャラクター削除処理
 app.post("/apex/delete/:number", (req, res) => {
   legends.splice(req.params.number, 1);
 
   res.redirect("/apex");
 });
 
-// サーバの起動
+// サーバーの起動
 app.listen(8080, () => {
   console.log("http://localhost:8080 で起動しました");
 });
