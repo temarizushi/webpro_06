@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+
+  <table>
+    <tr>
+      <th>項目</th>
+      <th>内容</th>
+    </tr>
+    <tr>
+      <td>ID</td>
+      <td><%= data.id %></td>
+    </tr>
+    <tr>
+      <td>キャラクター名</td>
+      <td><%= data.name %></td>
+    </tr>
+    <tr>
+      <td>本名</td>
+      <td><%= data.realName %></td>
+    </tr>
+    <tr>
+      <td>出身地</td>
+      <td><%= data.birthplace %></td>
+    </tr>
+    <tr>
+      <td>能力</td>
+      <td><%= data.ability %></td>
+    </tr>
+  </table>
+
+  <a href="/apex">一覧に戻る</a>
+</body>
+</html>

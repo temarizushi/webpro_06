@@ -48,6 +48,24 @@ let shops = [
 
 let nextShopId = shops.length + 1;
 
+// APEXキャラクターのデータ
+let legends = [
+  {
+    id: 1,
+    name: "レイス",
+    realName: "",
+    birthplace: "",
+    ability: ""
+  },
+  {
+    id: 2,
+    name: "ブラッドハウンド",
+    realName: "",
+    birthplace: "",
+    ability: ""
+  }
+];
+
 // トップページ
 app.get("/", (req, res) => {
   res.send("平成仮面ライダー説明システム");
@@ -183,6 +201,19 @@ app.post("/aeon/delete/:number", (req, res) => {
   shops.splice(req.params.number, 1);
 
   res.redirect("/aeon");
+});
+
+// APEXキャラクターの一覧表示
+app.get("/apex", (req, res) => {
+  res.render("apex", { data: legends });
+});
+
+// APEXキャラクターの詳細表示
+app.get("/apex/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = legends[number];
+
+  res.render("apex_detail", { id: number, data: detail });
 });
 
 // サーバの起動

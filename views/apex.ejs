@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>APEXキャラクター一覧</title>
+</head>
+<body>
+  <h2>APEXキャラクター一覧</h2>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>キャラクター名</th>
+    </tr>
+
+    <% let number = 0 %>
+    <% for (let row of data) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td>
+          <a href="/apex/<%= number %>"><%= row.name %></a>
+        </td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+</body>
+</html>
