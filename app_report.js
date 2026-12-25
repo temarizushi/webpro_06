@@ -129,6 +129,14 @@ app.get("/aeon/create", (req, res) => {
   res.redirect("/public/aeon_new.html");
 });
 
+// 店舗の編集画面
+app.get("/aeon/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = shops[number];
+
+  res.render("aeon_edit", { id: number, data: detail });
+});
+
 // 店舗の詳細表示
 app.get("/aeon/:number", (req, res) => {
   const number = req.params.number;
@@ -154,6 +162,18 @@ app.post("/aeon", (req, res) => {
   });
 
   nextShopId += 1;
+
+  res.redirect("/aeon");
+});
+
+// 店舗の更新処理
+app.post("/aeon/update/:number", (req, res) => {
+  const number = req.params.number;
+
+  shops[number].name = req.body.name;
+  shops[number].floor = Number(req.body.floor);
+  shops[number].genre = req.body.genre;
+  shops[number].description = req.body.description;
 
   res.redirect("/aeon");
 });
