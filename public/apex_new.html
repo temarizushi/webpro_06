@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>APEXキャラクターの新規登録</title>
+</head>
+<body>
+  <h2>APEXキャラクターの新規登録</h2>
+
+  <form action="/apex" method="POST">
+    <label for="name">キャラクター名：</label>
+    <input type="text" name="name" id="name" required>
+    <br>
+
+    <label for="realName">本名：</label>
+    <input type="text" name="realName" id="realName">
+    <br>
+
+    <label for="birthplace">出身地：</label>
+    <input type="text" name="birthplace" id="birthplace">
+    <br>
+
+    <label for="ability">能力：</label>
+    <input type="text" name="ability" id="ability">
+    <br>
+
+    <input type="submit" value="登録">
+  </form>
+
+  <a href="/apex">一覧に戻る</a>
+</body>
+</html>

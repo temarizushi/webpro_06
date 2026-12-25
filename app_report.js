@@ -66,6 +66,8 @@ let legends = [
   }
 ];
 
+let nextLegendId = legends.length + 1;
+
 // トップページ
 app.get("/", (req, res) => {
   res.send("平成仮面ライダー説明システム");
@@ -208,12 +210,38 @@ app.get("/apex", (req, res) => {
   res.render("apex", { data: legends });
 });
 
+// APEXキャラクターの新規登録画面
+app.get("/apex/create", (req, res) => {
+  res.redirect("/public/apex_new.html");
+});
+
 // APEXキャラクターの詳細表示
 app.get("/apex/:number", (req, res) => {
   const number = req.params.number;
   const detail = legends[number];
 
   res.render("apex_detail", { id: number, data: detail });
+});
+
+// APEXキャラクターの新規登録処理
+app.post("/apex", (req, res) => {
+  const id = nextLegendId;
+  const name = req.body.name;
+  const realName = req.body.realName;
+  const birthplace = req.body.birthplace;
+  const ability = req.body.ability;
+
+  legends.push({
+    id: id,
+    name: name,
+    realName: realName,
+    birthplace: birthplace,
+    ability: ability
+  });
+
+  nextLegendId += 1;
+
+  res.redirect("/apex");
 });
 
 // サーバの起動
