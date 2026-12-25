@@ -171,20 +171,206 @@ let shops = [
 let nextShopId = shops.length + 1;
 
 // APEXのキャラクターデータ
+// 2026年12月25日時点の全28人。
+// 本名はカタカナで表記。
+// birthplaceは主に公式プロフィールの母星を参照。
+// abilityには戦術アビリティの名前と簡単な説明を掲載。
 let legends = [
   {
     id: 1,
     name: "レイス",
-    realName: "",
-    birthplace: "",
-    ability: ""
+    realName: "レネイ・ホープ・ブラジー",
+    birthplace: "タイフォン",
+    ability: "虚空へ：攻撃を避けながら移動する。"
   },
   {
     id: 2,
     name: "ブラッドハウンド",
-    realName: "",
-    birthplace: "",
-    ability: ""
+    realName: "ブラッドハウンド",
+    birthplace: "タロス",
+    ability: "全能の目：前方の敵や罠を探知する。"
+  },
+  {
+    id: 3,
+    name: "ジブラルタル",
+    realName: "マコア・ジブラルタル",
+    birthplace: "ソラス",
+    ability: "プロテクトドーム：ドーム状の盾を展開する。"
+  },
+  {
+    id: 4,
+    name: "ライフライン",
+    realName: "アジェイ・チェ",
+    birthplace: "プサマテ",
+    ability: "D.O.C.ヒールドローン：ドローンで味方を回復する。"
+  },
+  {
+    id: 5,
+    name: "パスファインダー",
+    realName: "パスファインダー",
+    birthplace: "プサマテ",
+    ability: "グラップリングフック：フックで素早く移動する。"
+  },
+  {
+    id: 6,
+    name: "バンガロール",
+    realName: "アニータ・ウィリアムズ",
+    birthplace: "グリダイアン",
+    ability: "スモークランチャー：煙で視界を遮る。"
+  },
+  {
+    id: 7,
+    name: "コースティック",
+    realName: "アレクサンダー・ノックス",
+    birthplace: "ガイア",
+    ability: "Noxガストラップ：毒ガスの罠を置く。"
+  },
+  {
+    id: 8,
+    name: "ミラージュ",
+    realName: "エリオット・ウィット",
+    birthplace: "ソラス",
+    ability: "サイクアウト：分身で敵を惑わす。"
+  },
+  {
+    id: 9,
+    name: "オクタン",
+    realName: "オクタビオ・シルバ",
+    birthplace: "プサマテ",
+    ability: "興奮剤：体力を消費して加速する。"
+  },
+  {
+    id: 10,
+    name: "ワットソン",
+    realName: "ナタリー・パケット",
+    birthplace: "ソラス",
+    ability: "周辺セキュリティ：電気フェンスを設置する。"
+  },
+  {
+    id: 11,
+    name: "クリプト",
+    realName: "パク・テジュン",
+    birthplace: "ガイア",
+    ability: "スパイドローン：ドローンで偵察する。"
+  },
+  {
+    id: 12,
+    name: "レヴナント",
+    realName: "カレブ・クロス",
+    birthplace: "ソラス",
+    ability: "シャドウパウンス：前方へ大きく跳躍する。"
+  },
+  {
+    id: 13,
+    name: "ローバ",
+    realName: "ローバ・アンドラーデ",
+    birthplace: "不明（公式プロフィールの母星欄は「なし」）",
+    ability: "盗賊の相棒：投げたブレスレットの位置へ移動する。"
+  },
+  {
+    id: 14,
+    name: "ランパート",
+    realName: "ラムヤ・パリーク",
+    birthplace: "ガイア",
+    ability: "増幅バリケード：射撃を強化する壁を設置する。"
+  },
+  {
+    id: 15,
+    name: "ホライゾン",
+    realName: "マリー・ソマーズ",
+    birthplace: "プサマテ",
+    ability: "グラビティリフト：重力装置で上昇する。"
+  },
+  {
+    id: 16,
+    name: "ヒューズ",
+    realName: "ウォルター・フィッツロイ",
+    birthplace: "サルボ",
+    ability: "ナックルクラスター：連続爆発する爆弾を放つ。"
+  },
+  {
+    id: 17,
+    name: "ヴァルキリー",
+    realName: "カイリ・イマハラ",
+    birthplace: "アンジェリア",
+    ability: "ミサイルスワーム：小型ミサイルを発射する。"
+  },
+  {
+    id: 18,
+    name: "シア",
+    realName: "オビ・エドラシム",
+    birthplace: "ボレアス",
+    ability: "フォーカス・オブ・アテンション：壁越しの敵を探知する。"
+  },
+  {
+    id: 19,
+    name: "アッシュ",
+    realName: "アシュレイ・リード",
+    birthplace: "不明",
+    ability: "アークスネア：投げた装置で敵を拘束する。"
+  },
+  {
+    id: 20,
+    name: "マッドマギー",
+    realName: "マーガレット・コヒーレ",
+    birthplace: "サルボ",
+    ability: "ライオットドリル：障害物越しに炎で攻撃する。"
+  },
+  {
+    id: 21,
+    name: "ニューキャッスル",
+    realName: "ジャクソン・ウィリアムズ",
+    birthplace: "グリダイアン",
+    ability: "モバイルプロテクター：移動する盾を展開する。"
+  },
+  {
+    id: 22,
+    name: "ヴァンテージ",
+    realName: "シオマラ・コントレラス",
+    birthplace: "パゴス",
+    ability: "エコーロケーション：相棒エコーの位置へ跳ぶ。"
+  },
+  {
+    id: 23,
+    name: "カタリスト",
+    realName: "トレッサ・クリスタル・スミス",
+    birthplace: "ボレアス",
+    ability: "スパイクストリップ：磁性流体の罠を設置する。"
+  },
+  {
+    id: 24,
+    name: "バリスティック",
+    realName: "オーガスト・モンゴメリー・ブリンクマン",
+    birthplace: "ガイア",
+    ability: "ウィスラー：敵の武器を加熱する弾を撃つ。"
+  },
+  {
+    id: 25,
+    name: "コンジット",
+    realName: "ロウェナ・ヴァレンティーナ・コーフィー・ディビーナ",
+    birthplace: "ネクサス",
+    ability: "レイディアントトランスファー：一時的なシールドを補充する。"
+  },
+  {
+    id: 26,
+    name: "オルター",
+    realName: "インリン・ルイ",
+    birthplace: "不明",
+    ability: "ヴォイドパッセージ：壁を通り抜ける通路を作る。"
+  },
+  {
+    id: 27,
+    name: "スパロー",
+    realName: "エネア・ダビデ・グアリーノ",
+    birthplace: "プサマテ",
+    ability: "トラッカーダーツ：敵を探知する矢を放つ。"
+  },
+  {
+    id: 28,
+    name: "アクセル",
+    realName: "イサ・ウェグナー",
+    birthplace: "サルボ",
+    ability: "ニトロゲート：高速スライド用のゲートを置く。"
   }
 ];
 
