@@ -157,14 +157,228 @@ let riders = [
 
 let nextRiderId = riders.length + 1;
 
-// 店舗のデータ
+// イオンモール太田の店舗データ
+// 2026年12月25日に公式案内を確認。
+// このシステム用の5ジャンルから各6店舗、合計30店舗を掲載。
 let shops = [
+  // ファッション：6店舗
   {
     id: 1,
-    name: "確認用店舗",
+    name: "GU",
     floor: 1,
-    genre: "確認用",
-    description: "動作確認用の仮データ"
+    genre: "ファッション",
+    description: "メンズ・レディース・キッズの衣料品を扱う店舗。"
+  },
+  {
+    id: 2,
+    name: "グローバルワーク",
+    floor: 1,
+    genre: "ファッション",
+    description: "家族向けのカジュアルな衣料品を扱う店舗。"
+  },
+  {
+    id: 3,
+    name: "WEGO",
+    floor: 2,
+    genre: "ファッション",
+    description: "メンズ・レディースの衣料品や雑貨を扱う店舗。"
+  },
+  {
+    id: 4,
+    name: "アメリカンホリック",
+    floor: 1,
+    genre: "ファッション",
+    description: "カジュアルな衣料品を扱う店舗。"
+  },
+  {
+    id: 5,
+    name: "アクシーズファム",
+    floor: 1,
+    genre: "ファッション",
+    description: "レディースの衣料品を中心に扱う店舗。"
+  },
+  {
+    id: 6,
+    name: "coen",
+    floor: 1,
+    genre: "ファッション",
+    description: "メンズ・レディースのカジュアル衣料を扱う店舗。"
+  },
+
+  // 雑貨・生活用品：6店舗
+  {
+    id: 7,
+    name: "無印良品",
+    floor: 1,
+    genre: "雑貨・生活用品",
+    description: "生活雑貨・衣料品・食品を扱う店舗。"
+  },
+  {
+    id: 8,
+    name: "DAISO",
+    floor: 2,
+    genre: "雑貨・生活用品",
+    description: "日用品や生活雑貨を扱う100円ショップ。"
+  },
+  {
+    id: 9,
+    name: "3COINS＋plus",
+    floor: 2,
+    genre: "雑貨・生活用品",
+    description: "生活に使う雑貨や小物を扱う店舗。"
+  },
+  {
+    id: 10,
+    name: "Standard Products",
+    floor: 2,
+    genre: "雑貨・生活用品",
+    description: "日常生活で使う生活雑貨を扱う店舗。"
+  },
+  {
+    id: 11,
+    name: "HANDS",
+    floor: 1,
+    genre: "雑貨・生活用品",
+    description: "暮らしに役立つ雑貨を扱う店舗。"
+  },
+  {
+    id: 12,
+    name: "Flying Tiger Copenhagen",
+    floor: 1,
+    genre: "雑貨・生活用品",
+    description: "生活雑貨や小物を扱う店舗。"
+  },
+
+  // 飲食：6店舗
+  {
+    id: 13,
+    name: "マクドナルド",
+    floor: 2,
+    genre: "飲食",
+    description: "ハンバーガーを中心とするファストフード店。"
+  },
+  {
+    id: 14,
+    name: "はなまるうどん",
+    floor: 2,
+    genre: "飲食",
+    description: "讃岐うどんを提供する店舗。"
+  },
+  {
+    id: 15,
+    name: "カプリチョーザ",
+    floor: 1,
+    genre: "飲食",
+    description: "パスタやピザを提供するレストラン。"
+  },
+  {
+    id: 16,
+    name: "とんかつ和幸",
+    floor: 1,
+    genre: "飲食",
+    description: "とんかつを中心とする和食店。"
+  },
+  {
+    id: 17,
+    name: "牛角焼肉食堂",
+    floor: 2,
+    genre: "飲食",
+    description: "焼肉定食や丼を提供する店舗。"
+  },
+  {
+    id: 18,
+    name: "しゃぶ菜",
+    floor: 1,
+    genre: "飲食",
+    description: "しゃぶしゃぶを提供するレストラン。"
+  },
+
+  // カフェ・スイーツ：6店舗
+  {
+    id: 19,
+    name: "スターバックス コーヒー レストラン街店",
+    floor: 1,
+    genre: "カフェ・スイーツ",
+    description: "コーヒーなどの飲み物を提供する店舗。"
+  },
+  {
+    id: 20,
+    name: "コメダ珈琲店",
+    floor: 1,
+    genre: "カフェ・スイーツ",
+    description: "コーヒーなどを提供する喫茶店。"
+  },
+  {
+    id: 21,
+    name: "ゴンチャ",
+    floor: 1,
+    genre: "カフェ・スイーツ",
+    description: "お茶を使ったドリンクを提供する店舗。"
+  },
+  {
+    id: 22,
+    name: "サーティワンアイスクリーム",
+    floor: 2,
+    genre: "カフェ・スイーツ",
+    description: "アイスクリームを販売する店舗。"
+  },
+  {
+    id: 23,
+    name: "ビアードパパ",
+    floor: 1,
+    genre: "カフェ・スイーツ",
+    description: "シュークリームを販売する店舗。"
+  },
+  {
+    id: 24,
+    name: "ミスタードーナツ",
+    floor: 2,
+    genre: "カフェ・スイーツ",
+    description: "ドーナツを中心に販売する店舗。"
+  },
+
+  // サービス：6店舗
+  {
+    id: 25,
+    name: "HIS",
+    floor: 2,
+    genre: "サービス",
+    description: "旅行の相談や予約を受け付ける旅行代理店。"
+  },
+  {
+    id: 26,
+    name: "JTB",
+    floor: 1,
+    genre: "サービス",
+    description: "旅行の相談や申し込みを受け付ける店舗。"
+  },
+  {
+    id: 27,
+    name: "スタジオアリス",
+    floor: 2,
+    genre: "サービス",
+    description: "子どもや家族の記念写真を撮影する写真館。"
+  },
+  {
+    id: 28,
+    name: "スマートクール",
+    floor: 2,
+    genre: "サービス",
+    description: "スマートフォンの修理を行う店舗。"
+  },
+  {
+    id: 29,
+    name: "マジックミシン",
+    floor: 2,
+    genre: "サービス",
+    description: "洋服のサイズ直しなどを行う店舗。"
+  },
+  {
+    id: 30,
+    name: "ほしのドライ",
+    floor: 1,
+    genre: "サービス",
+    description: "衣類のクリーニングを受け付ける店舗。"
   }
 ];
 
