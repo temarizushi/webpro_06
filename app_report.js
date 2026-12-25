@@ -264,6 +264,13 @@ app.post("/apex/update/:number", (req, res) => {
   res.redirect("/apex");
 });
 
+// APEXキャラクターの削除処理
+app.post("/apex/delete/:number", (req, res) => {
+  legends.splice(req.params.number, 1);
+
+  res.redirect("/apex");
+});
+
 // サーバの起動
 app.listen(8080, () => {
   console.log("http://localhost:8080 で起動しました");
