@@ -24,7 +24,7 @@ let riders = [
   { id: 11, name: "仮面ライダーダブル", motif: "", theme: "", finalForm: "" },
   { id: 12, name: "仮面ライダーオーズ", motif: "", theme: "", finalForm: "" },
   { id: 13, name: "仮面ライダーフォーゼ", motif: "", theme: "", finalForm: "" },
-  { id: 14, name: "仮面ライダーウィザード", motif: "", theme: "", finalForm: "" },
+  { id: 14, name: "仮面ライダーウィザード", motif: "", theme: "",finalForm: "" },
   { id: 15, name: "仮面ライダー鎧武", motif: "", theme: "", finalForm: "" },
   { id: 16, name: "仮面ライダードライブ", motif: "", theme: "", finalForm: "" },
   { id: 17, name: "仮面ライダーゴースト", motif: "", theme: "", finalForm: "" },
@@ -70,7 +70,7 @@ let nextLegendId = legends.length + 1;
 
 // トップページ
 app.get("/", (req, res) => {
-  res.send("平成仮面ライダー説明システム");
+  res.render("report_index");
 });
 
 // 仮面ライダーの一覧表示
